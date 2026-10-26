@@ -1,0 +1,20 @@
+FROM mambaorg/micromamba:2.3.2
+
+COPY --chown=$MAMBA_USER:$MAMBA_USER environment.yaml /tmp/environment.yaml
+
+RUN micromamba install \
+    --yes \
+    --name base \
+    --file /tmp/environment.yaml \
+    && micromamba clean --all --yes
+
+ENV PATH="/opt/conda/bin:${PATH}"
+
+WORKDIR /work
+
+# Native x86_64 on EC2 — build normally, no platform flag needed:
+#   docker build -t wes-fastq2bam:1.0 -f docker/Dockerfile.bioinformatics docker/
+#
+# GATK and VEP both have native x86_64 images — pull normally, no --platform flag:
+#   docker pull broadinstitute/gatk:4.5.0.0
+#   docker pull ensemblorg/ensembl-vep:release_111.0

@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# Matched Tumor-Normal WES Pipeline — AWS EC2 version
+# BioProject: PRJNA307199, Patient Pt3
+# No Mac/exFAT/ARM-specific workarounds — native x86_64 EC2, single fast disk.
+# ---------------------------------------------------------------------------
+
+samples: config/samples.tsv
+
+reference:
+  fasta: resources/reference/Homo_sapiens_assembly38.fasta
+  known_sites:
+    - resources/reference/Homo_sapiens_assembly38.dbsnp138.vcf.gz
+    - resources/reference/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz
+
+samples_config:
+  tumor: Pt3-baseline
+  normal: Pt3-normal
+  tumor_run: SRR3083841
+  normal_run: SRR3083842
+
+resources_limits:
+  threads: 4              # r5.xlarge has 4 vCPUs
+  java_memory: "24g"       # r5.xlarge has 32GB RAM — generous headroom, no more memory-capping fights
+  samtools_sort_mem: "2G"
+
+# QC-driven, not automatic: only trim if FastQC/MultiQC actually show a problem.
+preprocessing:
+  trim_reads: false
+
+vep:
+  cache_dir: resources/vep_cache
+  species: homo_sapiens
+  assembly: GRCh38
+
+containers:
+  core: "wes-fastq2bam:1.0"                    # built locally on the instance — native x86_64, no platform flag needed
+  gatk: "broadinstitute/gatk:4.5.0.0"          # native x86_64 on EC2 — no Rosetta, no --platform flag, no PairHMM workaround
+  vep: "ensemblorg/ensembl-vep:release_111.0"  # multi-arch, works natively here too
+
+filtering:
+  min_depth: 10
+  min_qual: 30
+  gnomad_af_max: 0.001

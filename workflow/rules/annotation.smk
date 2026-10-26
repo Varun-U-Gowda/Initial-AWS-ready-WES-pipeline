@@ -1,0 +1,61 @@
+rule vep_annotate_germline:
+    input:
+        f"results/germline/{NORMAL}.pass.vcf.gz"
+    output:
+        f"results/germline/{NORMAL}.vep.tsv"
+    params:
+        cache=config["vep"]["cache_dir"],
+        assembly=config["vep"]["assembly"]
+    message:
+        "STEP 10 — VEP annotation (germline): " + NORMAL
+    shell:
+        """
+        mkdir -p results/germline
+        docker run --rm -v "$(pwd):/work" -w /work {config[containers][vep]} \
+          vep -i {input} --offline --cache --dir_cache {params.cache} \
+            --assembly {params.assembly} --tab -o {output} \
+            --force_overwrite
+        """
+
+rule vep_annotate_somatic:
+    input:
+        f"results/somatic/{TUMOR}_vs_{NORMAL}.pass.vcf.gz"
+    output:
+        f"results/somatic/{TUMOR}_vs_{NORMAL}.vep.tsv"
+    params:
+        cache=config["vep"]["cache_dir"],
+        assembly=config["vep"]["assembly"]
+    message:
+        "STEP 10 — VEP annotation (somatic): " + TUMOR + " vs " + NORMAL
+    shell:
+        """
+        mkdir -p results/somatic
+        docker run --rm -v "$(pwd):/work" -w /work {config[containers][vep]} \
+          vep -i {input} --offline --cache --dir_cache {params.cache} \
+            --assembly {params.assembly} --tab -o {output} \
+            --force_overwrite
+        """
+
+rule prioritize_germline:
+    input:
+        f"results/germline/{NORMAL}.vep.tsv"
+    output:
+        f"results/germline/{NORMAL}.prioritized.tsv"
+    params:
+        gnomad_max=config["filtering"]["gnomad_af_max"]
+    message:
+        "STEP 11 — Prioritizing germline variants: " + NORMAL
+    script:
+        "../scripts/prioritize_variants.py"
+
+rule prioritize_somatic:
+    input:
+        f"results/somatic/{TUMOR}_vs_{NORMAL}.vep.tsv"
+    output:
+        f"results/somatic/{TUMOR}_vs_{NORMAL}.prioritized.tsv"
+    params:
+        gnomad_max=config["filtering"]["gnomad_af_max"]
+    message:
+        "STEP 11 — Prioritizing somatic variants: " + TUMOR + " vs " + NORMAL
+    script:
+        "../scripts/prioritize_variants.py"
