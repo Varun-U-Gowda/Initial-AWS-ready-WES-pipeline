@@ -9,8 +9,8 @@ rule fastqc_raw:
     shell:
         """
         mkdir -p {output}
-        docker run --rm -v "$(pwd):/work" -w /work {config[containers][core]} \
-          fastqc -o {output} {input.r1} {input.r2}
+        docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd):/work" -w /work {config[containers][core]} \
+          fastqc --outdir {output} {input.r1} {input.r2}
         """
 
 rule trimmomatic:
@@ -28,7 +28,7 @@ rule trimmomatic:
     shell:
         """
         mkdir -p data/processed
-        docker run --rm -v "$(pwd):/work" -w /work {config[containers][core]} \
+        docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd):/work" -w /work {config[containers][core]} \
           trimmomatic PE -threads {threads} \
             {input.r1} {input.r2} \
             {output.r1} {output.r1_unpaired} \
@@ -46,6 +46,6 @@ rule multiqc:
     shell:
         """
         mkdir -p results/qc
-        docker run --rm -v "$(pwd):/work" -w /work {config[containers][core]} \
+        docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd):/work" -w /work {config[containers][core]} \
           multiqc results/qc/fastqc -o results/qc/ -n multiqc_report
         """
