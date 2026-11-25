@@ -11,9 +11,12 @@ rule vep_annotate_germline:
     shell:
         """
         mkdir -p results/germline
-        docker run --rm -v "$(pwd):/work" -w /work {config[containers][vep]} \
+        docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd):/work" -w /work {config[containers][vep]} \
           vep -i {input} --offline --cache --dir_cache {params.cache} \
             --assembly {params.assembly} --tab -o {output} \
+            --af_gnomade --af_gnomadg --max_af \
+            --check_existing --pick \
+            --symbol \
             --force_overwrite
         """
 
@@ -30,9 +33,12 @@ rule vep_annotate_somatic:
     shell:
         """
         mkdir -p results/somatic
-        docker run --rm -v "$(pwd):/work" -w /work {config[containers][vep]} \
+        docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd):/work" -w /work {config[containers][vep]} \
           vep -i {input} --offline --cache --dir_cache {params.cache} \
             --assembly {params.assembly} --tab -o {output} \
+            --af_gnomade --af_gnomadg --max_af \
+            --check_existing --pick \
+            --symbol \
             --force_overwrite
         """
 
