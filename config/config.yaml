@@ -41,3 +41,4 @@ filtering:
   min_depth: 10
   min_qual: 30
   gnomad_af_max: 0.001
+  cosmic_cancer_gene_census: resources/reference/cancer_gene_census.tsv
