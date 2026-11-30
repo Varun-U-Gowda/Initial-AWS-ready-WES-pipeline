@@ -89,7 +89,9 @@ def is_clinvar_flagged(clin_sig):
     return any(t.strip() in PATHOGENIC_TOKENS for t in tokens)
 
 mask_clinvar = data["CLIN_SIG"].apply(is_clinvar_flagged) if "CLIN_SIG" in data.columns else pd.Series([False] * len(data))
-mask_rare_or_clinvar_rescue = mask_rare | mask_clinvar
+CLINVAR_RESCUE_MAX_AF = 0.01  # never rescue above 1% — real pathogenic founder mutations rarely exceed this
+mask_clinvar_rescue_capped = mask_clinvar & (data["MAX_AF_parsed"] < CLINVAR_RESCUE_MAX_AF)
+mask_rare_or_clinvar_rescue = mask_rare | mask_clinvar_rescue_capped
 
 # --- Filter 3: cancer-gene relevance (flag, not filter) -------------------
 # Sourced from COSMIC's Cancer Gene Census — an independently curated,
