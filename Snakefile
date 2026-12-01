@@ -33,6 +33,7 @@ include: "workflow/rules/preprocessing.smk"
 include: "workflow/rules/germline.smk"
 include: "workflow/rules/somatic.smk"
 include: "workflow/rules/annotation.smk"
+include: "workflow/rules/tmb.smk"
 
 rule all:
     input:

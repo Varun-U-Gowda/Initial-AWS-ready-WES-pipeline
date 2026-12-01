@@ -33,13 +33,22 @@ vep:
   species: homo_sapiens
   assembly: GRCh38
 
+tmb:
+  min_vaf: 0.05
+  min_tumor_depth: 20
+  min_normal_depth: 10
+
 containers:
   core: "wes-fastq2bam:1.0"                    # built locally on the instance — native x86_64, no platform flag needed
   gatk: "broadinstitute/gatk:4.5.0.0"          # native x86_64 on EC2 — no Rosetta, no --platform flag, no PairHMM workaround
   vep: "ensemblorg/ensembl-vep:release_111.0"  # multi-arch, works natively here too
+  bedtools: "quay.io/biocontainers/bedtools:2.31.0--hf5e1c6e_2"
+  mosdepth: "quay.io/biocontainers/mosdepth:0.3.8--hd299d5a_0"
+
 
 filtering:
   min_depth: 10
   min_qual: 30
   gnomad_af_max: 0.001
   cosmic_cancer_gene_census: resources/reference/cancer_gene_census.tsv
+
