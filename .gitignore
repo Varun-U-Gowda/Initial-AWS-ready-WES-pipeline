@@ -1,0 +1,32 @@
+
+# macOS metadata (exFAT/AppleDouble artifacts)
+._*
+.DS_Store
+
+# Large reference/data files (COSMIC CGC — re-downloadable, not repo content)
+Cosmic_CancerGeneCensus_*
+
+# IGV working files (BAM slices used for visual review — regenerable)
+igv_review/
+
+# Pre-orientation-bias-fix backup folder (stale, superseded)
+workflow_bf_orientation/
+
+# IDE
+.idea/
+
+# macOS metadata (exFAT/AppleDouble artifacts)
+._*
+.DS_Store
+
+# Large reference/data files (COSMIC CGC — re-downloadable, not repo content)
+Cosmic_CancerGeneCensus_*
+
+# IGV working files (BAM slices used for visual review — regenerable)
+igv_review/
+
+# Pre-orientation-bias-fix backup folder (stale, superseded)
+workflow_bf_orientation/
+
+# IDE
+.idea/
