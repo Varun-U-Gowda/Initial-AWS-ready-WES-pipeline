@@ -231,6 +231,33 @@ current, revised full-approval threshold (≥13 mut/Mb). This is a **WES-derived
 estimate using a non-standard denominator, not equivalent to a clinically
 validated FoundationOne CDx TMB result.**
 
+### Copy-Number Analysis (CNVkit)
+
+To investigate whether copy-number alterations could contribute to the
+elevated variant allele fractions observed in prioritized somatic candidates,
+CNVkit (v0.9.14) was applied to the matched tumor–normal WES data, using the
+same GENCODE-derived exon BED as the TMB calculation.
+
+**[📁 View CNV analysis results](cnv_analysis/)** — genome-wide scatter plot,
+chromosome diagram, and segment call table.
+
+| Gene | Copy number | log2 ratio | Interpretation |
+|---|---|---|---|
+| TSC2 | 3 (gain) | +0.24 | Candidate copy-number gain. The observed 47% VAF exceeds the ~33% predicted under a simple one-mutated-copy, pure-tumor model — this excess suggests a different allele multiplicity (e.g., 2 of 3 copies mutated), tumor purity effects, or copy-number estimation uncertainty requiring further investigation. |
+| PTEN | 2 (neutral) | −0.08 | No total copy-number alteration. Under a simple diploid heterozygous model, tumor purity alone would not generally produce the observed 80% VAF — copy-neutral LOH or allelic imbalance remain more likely explanations, not independently tested here. |
+| MAP2K1 | 2 (neutral) | −0.03 | No total copy-number alteration; the observed 73% VAF carries the same unresolved caveats as PTEN. |
+| PTPN11 | 2 (neutral) | −0.03 | No total copy-number alteration. |
+| NF1 | 2 (neutral) | +0.05 | No total copy-number alteration; subclonality remains possible, not established. |
+| DDX3X | 1 | −0.94 | Inferred single-copy state, potentially consistent with normal male hemizygosity for chrX — not independently confirmed, pending verification of CNVkit's sex-chromosome reference configuration. |
+
+**Limitations:** The analysis used a GENCODE-derived exon BED instead of the
+original capture-kit intervals, which were unavailable for this historical
+dataset. Copy-number estimates are therefore exploratory. Total copy-number
+analysis cannot establish allele-specific copy-number states, exclude
+copy-neutral loss of heterozygosity, or independently determine mutation
+clonality. These results provide additional genomic context rather than
+definitive explanations of the observed VAFs.
+
 ---
 
 ## Documented limitations
